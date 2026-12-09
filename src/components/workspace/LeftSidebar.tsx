@@ -326,7 +326,7 @@ export default function LeftSidebar({ onAddRow, onDeleteSelectedRow }: LeftSideb
                     )}
                     {mode.value === 'ai' && (
                       <Badge variant="outline" className="text-[9px] h-4 px-1 border-warning/40 text-warning">
-                        Monica
+                        Monikka
                       </Badge>
                     )}
                   </div>

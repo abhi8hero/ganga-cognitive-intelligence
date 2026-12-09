@@ -67,8 +67,8 @@ ADCP Platform
 │   │   ├── Change Preview Panel (Affected record count, Before / After comparative preview table)
 │   │   └── Action Controls (Cancel, Apply Smart Clean, Snapshot Creation Notification)
 │   ├── Right Panel Area (Collapsible Inner Edge Rail with Chevron Toggle)
-│   │   ├── Collapsed Vertical Rail (Expand Chevron, AI Monica Icon, Screwdriver/Wrench Manual Clean Icon, Switches/Sliders Rule-based Clean Icon)
-│   │   ├── Default AI Panel (Monica with Coming Soon Badges)
+│   │   ├── Collapsed Vertical Rail (Expand Chevron, AI Monikka Icon, Screwdriver/Wrench Manual Clean Icon, Switches/Sliders Rule-based Clean Icon)
+│   │   ├── Default AI Panel (Monikka with Coming Soon Badges)
 │   │   └── Overlay Toolset Panel (Toggled via Grid Toolbar or Collapsed Rail Icons with Close Control)
 │   │       ├── Manual Cleaning Suite (Type & Structure, Missing Data, Text & Pattern, Duplicates & Anomalies)
 │   │       └── Rule-Based Transformation Module (Text, Numeric, Date/Time, Conditional Logic Builder)
@@ -158,7 +158,7 @@ ADCP Platform
 
 - **Left Sidebar & Right Toolset Panel**:
   - **Left Sidebar**: Dataset list (up to 4 files/blank sheets), schema tree, column counts, attribute summaries, collapsible via chevron.
-  - **Right Panel**: Collapsible vertical rail with icons; toggleable between default AI Monica view (with Coming Soon badges), Manual Cleaning suite, and Rule-Based Transformation module.
+  - **Right Panel**: Collapsible vertical rail with icons; toggleable between default AI Monikka view (with Coming Soon badges), Manual Cleaning suite, and Rule-Based Transformation module.
 
 - **Bottom Errors, Log & History Panel & Status Bar**:
   - Resizable docked drawer (up to 75% height) containing Error Inspector, Supabase-synced Execution Logs, and Dataset Version History snapshots.
@@ -238,7 +238,7 @@ ADCP Platform
 ## 7. Excluded Features (Out of Scope for This Release)
 
 - Concurrent editing of more than 4 simultaneous active datasets.
-- Live execution of unreleased Monica AI models marked as Coming Soon.
+- Live execution of unreleased Monikka AI models marked as Coming Soon.
 - Collaborative real-time multi-user simultaneous editing.
 - Direct remote SQL database live streaming connections outside Supabase persistence.
 - Custom dashboard PDF or slide deck export generator.

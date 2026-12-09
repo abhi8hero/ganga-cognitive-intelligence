@@ -48,7 +48,7 @@ export default function RightSidebar() {
 
         <div className="w-6 border-t border-sidebar-border/70 my-0.5" />
 
-        {/* 1. AI Monica option */}
+        {/* 1. AI Monikka option */}
         <button
           className={`flex flex-col items-center justify-center gap-0.5 w-10 py-1.5 px-1 rounded-md transition-all cursor-pointer ${
             !activeToolPanel
@@ -59,7 +59,7 @@ export default function RightSidebar() {
             dispatch({ type: 'SET_ACTIVE_TOOL_PANEL', panel: null });
             dispatch({ type: 'TOGGLE_RIGHT_SIDEBAR' });
           }}
-          title="Monica (AI) — Coming Soon (Click to open)"
+          title="Monikka (AI) — Coming Soon (Click to open)"
         >
           <Bot className="w-4 h-4 text-sidebar-primary" />
           <span className="text-[8px] font-bold text-warning leading-none tracking-tight">SOON</span>
@@ -158,7 +158,7 @@ export default function RightSidebar() {
                   size="icon"
                   className="h-6 w-6 text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
                   onClick={() => dispatch({ type: 'SET_ACTIVE_TOOL_PANEL', panel: null })}
-                  title="Close panel and return to Monica"
+                  title="Close panel and return to Monikka"
                 >
                   <X className="w-3.5 h-3.5" />
                 </Button>
@@ -201,12 +201,12 @@ export default function RightSidebar() {
             </div>
           </div>
         ) : (
-          /* DEFAULT AI PANEL — Monica & Intelligence Suite */
+          /* DEFAULT AI PANEL — Monikka & Intelligence Suite */
           <div className="flex flex-col h-full overflow-hidden">
             {/* Header */}
             <div className="flex items-center gap-2 px-3 py-2.5 border-b border-sidebar-border shrink-0">
               <Bot className="w-3.5 h-3.5 text-sidebar-primary" />
-              <span className="text-xs font-semibold text-sidebar-foreground">Monica</span>
+              <span className="text-xs font-semibold text-sidebar-foreground">Monikka</span>
               <Badge variant="outline" className="text-[9px] h-4 px-1.5 ml-auto border-warning/40 text-warning font-semibold">
                 Coming Soon
               </Badge>

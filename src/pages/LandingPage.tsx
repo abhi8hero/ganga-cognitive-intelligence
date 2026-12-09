@@ -331,8 +331,8 @@ const LandingPage: React.FC = () => {
             <Button variant="ghost" size="sm" className="hidden md:flex text-xs gap-1.5" onClick={() => window.open("/Dhaara.html", "_blank")}>
               Meet Dhaara
             </Button>
-            <Button variant="ghost" size="sm" className="hidden md:flex text-xs gap-1.5" onClick={() => window.open("/Monica.html", "_blank")}>
-              Meet Monica
+            <Button variant="ghost" size="sm" className="hidden md:flex text-xs gap-1.5" onClick={() => window.open("/Monikka.html", "_blank")}>
+              Meet Monikka
             </Button>
             <Button variant="ghost" size="sm" className="hidden md:flex text-xs gap-1.5" onClick={scrollToFeatures}>
               Features
