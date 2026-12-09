@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.png" />
+<meta name="theme-color" content="#10040d">
+<title>Monica | Ganga Cognitive Intelligence</title>
+<style>
+:root{
+  --bg:#10040d;--bg2:#1b0615;--panel:rgba(35,9,26,.78);
+  --panel2:rgba(48,10,34,.72);--border:rgba(255,105,165,.20);
+  --red:#ff315d;--ruby:#e11d48;--pink:#ff65b3;--rose:#ff9acb;
+  --text:#fff2f7;--muted:#c9a5b7;--soft:#f8c9dc;
+  --glow:rgba(255,49,93,.25);--max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg),#190512 48%,#10040d);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+#hud{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,93,157,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,93,157,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(16,4,13,.76);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,125,180,.12)}
+.navbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.7px}
+.brand-mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ff557f,#d60d4a 65%,#8b123f);box-shadow:0 0 30px rgba(255,49,93,.3);color:white;font-size:21px}
+.brand-name{font-size:22px}.brand-name span{color:var(--pink)}
+.brand-sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b88b9e;font-weight:650;margin-top:-4px}
+.navlinks{display:flex;align-items:center;gap:27px;color:#d6b3c3;font-size:13px}
+.navlinks a:hover{color:white}
+.nav-cta,.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,129,178,.35);background:linear-gradient(135deg,#ff456e,#e11d48 55%,#bd174f);color:white;padding:11px 17px;border-radius:11px;font-weight:750;font-size:13px;box-shadow:0 8px 30px rgba(225,29,72,.18);transition:transform .2s,box-shadow .2s}
+.nav-cta:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(225,29,72,.3)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--border);border-radius:9px;color:white;padding:8px 10px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:50px;padding:84px 0 72px;position:relative}
+.hero:after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;right:2%;top:10%;background:rgba(225,29,72,.10);filter:blur(85px);z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,104,164,.25);background:rgba(67,10,38,.42);border-radius:999px;padding:7px 12px;color:#ff9ac6;font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:#ff537e;box-shadow:0 0 0 5px rgba(255,83,126,.12);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,83,126,0)}}
+h1{font-size:clamp(48px,6.3vw,82px);letter-spacing:-5px;line-height:.99;margin:25px 0 24px;font-weight:850}
+h1 .gradient{background:linear-gradient(100deg,#fff 2%,#ff9acb 42%,#ff315d 88%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 50px rgba(255,49,93,.08)}
+.hero-copy{font-size:17px;color:#d0aebf;max-width:570px;line-height:1.85}
+.hero-copy strong{color:#fff0f6;font-weight:650}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.secondary{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid rgba(255,149,194,.19);border-radius:11px;color:#f4c8dc;background:rgba(45,9,30,.4);font-size:13px;font-weight:700}
+.secondary:hover{border-color:rgba(255,149,194,.45);background:rgba(65,12,42,.55)}
+.micro-proof{display:flex;align-items:center;gap:10px;margin-top:27px;color:#a98094;font-size:12px}
+.micro-proof .line{height:1px;width:32px;background:#8b3458}
+.visual{position:relative;min-height:480px;display:grid;place-items:center}
+.orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(255,96,157,.17);border-radius:50%;animation:rotate 36s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed rgba(255,96,157,.13);border-radius:50%;inset:29px}
+.orbit:after{inset:68px;border-style:solid;opacity:.65}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.orbit-dot{position:absolute;left:54px;top:62px;width:10px;height:10px;border-radius:50%;background:#ff78b4;box-shadow:0 0 22px #ff427c}
+.orbit-dot.two{left:auto;top:auto;right:39px;bottom:99px;background:#ff315d}
+.core-card{position:relative;width:min(100%,370px);padding:25px;border:1px solid rgba(255,142,190,.28);border-radius:23px;background:linear-gradient(145deg,rgba(54,12,38,.92),rgba(24,6,19,.92));box-shadow:0 25px 90px rgba(0,0,0,.35),0 0 55px rgba(225,29,72,.10);backdrop-filter:blur(14px);z-index:2}
+.core-top{display:flex;align-items:center;justify-content:space-between;color:#c69aae;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.live-pill{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(255,49,93,.10);color:#ff8eb7;border:1px solid rgba(255,49,93,.2);font-size:10px;letter-spacing:.5px}
+.Monica-icon{width:76px;height:76px;margin:26px auto 18px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(140deg,#ff739f,#ed1c50 58%,#9e123d);box-shadow:0 0 45px rgba(255,49,93,.28),inset 0 1px 0 rgba(255,255,255,.3);font-size:35px;font-weight:900}
+.core-card h2{text-align:center;font-size:29px;letter-spacing:-1px;margin:0}
+.core-card .sub{text-align:center;color:#bd91a7;font-size:12px;margin:4px 0 24px}
+.mini-flow{display:grid;grid-template-columns:1fr 24px 1fr;gap:8px;align-items:center}
+.flow-box{border:1px solid rgba(255,132,180,.18);background:rgba(255,93,157,.045);border-radius:11px;padding:12px 9px;text-align:center}
+.flow-box strong{display:block;color:#ffe6f0;font-size:12px}.flow-box span{display:block;color:#b58ca1;font-size:10px;margin-top:3px}
+.flow-arrow{text-align:center;color:#ff639d;font-size:20px}
+.progress{height:5px;border-radius:99px;background:#401128;margin-top:20px;overflow:hidden}
+.progress span{display:block;width:72%;height:100%;border-radius:99px;background:linear-gradient(90deg,#e11d48,#ff8fc1);box-shadow:0 0 14px #ff477d}
+.progress-label{display:flex;justify-content:space-between;color:#b78ba0;font-size:10px;margin-top:8px}
+.float-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:13px;border:1px solid rgba(255,142,190,.2);background:rgba(33,7,24,.86);box-shadow:0 14px 35px rgba(0,0,0,.24);backdrop-filter:blur(12px);font-size:11px;color:#e9c4d5}
+.float-chip strong{display:block;color:#fff0f6;font-size:12px}
+.chip-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,69,110,.13);color:#ff78a9;font-size:16px}
+.chip-a{left:-1%;top:19%}.chip-b{right:-1%;bottom:17%}
+.section{padding:88px 0}
+.section-head{max-width:680px;margin-bottom:36px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#ff7db1}
+h2.section-title{font-size:clamp(30px,4vw,45px);line-height:1.12;letter-spacing:-1.8px;margin:12px 0}
+.section-desc{color:#bd9caf;font-size:15px;max-width:630px}
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cap-card{min-height:260px;padding:23px;border-radius:17px;border:1px solid rgba(255,125,180,.15);background:linear-gradient(145deg,rgba(44,10,31,.78),rgba(23,6,18,.78));position:relative;overflow:hidden;transition:transform .22s,border-color .22s,background .22s}
+.cap-card:hover{transform:translateY(-5px);border-color:rgba(255,104,164,.42);background:linear-gradient(145deg,rgba(60,12,39,.9),rgba(25,6,19,.9))}
+.cap-card:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-70px;top:-70px;background:rgba(255,49,93,.09);filter:blur(25px)}
+.cap-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(255,92,147,.18),rgba(225,29,72,.08));border:1px solid rgba(255,124,174,.2);color:#ff8dbb;font-size:21px}
+.cap-card h3{font-size:16px;letter-spacing:-.3px;margin:22px 0 8px}
+.cap-card p{font-size:12px;color:#bd9caf;line-height:1.8;margin:0 0 21px}
+.coming{display:inline-flex;align-items:center;gap:6px;color:#ff9ac4;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;border:1px solid rgba(255,103,160,.22);background:rgba(255,49,93,.07);border-radius:99px;padding:5px 8px}
+.coming:before{content:"";width:5px;height:5px;border-radius:50%;background:#ff557f}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:35px;border:1px solid rgba(255,125,180,.16);border-radius:18px;overflow:hidden;background:rgba(28,6,21,.55)}
+.process-step{padding:23px 20px;position:relative}
+.process-step:not(:last-child){border-right:1px solid rgba(255,125,180,.12)}
+.step-num{color:#ff77ad;font-size:11px;font-weight:850;letter-spacing:1.5px}
+.process-step h3{font-size:15px;margin:9px 0 5px}
+.process-step p{font-size:12px;color:#b997a9;margin:0;line-height:1.75}
+.process-step:not(:last-child):after{content:"→";position:absolute;right:-10px;top:34px;z-index:2;color:#ff639d;background:#21081a;width:20px;text-align:center}
+.statement{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:35px;border:1px solid rgba(255,111,168,.23);border-radius:20px;background:radial-gradient(ellipse at 0 0,rgba(225,29,72,.14),transparent 65%),linear-gradient(120deg,rgba(42,9,29,.88),rgba(21,5,17,.88));box-shadow:0 20px 70px rgba(0,0,0,.18)}
+.statement h2{font-size:clamp(24px,3vw,35px);letter-spacing:-1px;line-height:1.2;margin:0 0 10px}
+.statement p{color:#c2a0b1;margin:0;max-width:650px;font-size:14px}
+.statement-mark{width:94px;height:94px;border-radius:27px;display:grid;place-items:center;background:linear-gradient(145deg,#ff739f,#db174c);font-size:39px;box-shadow:0 0 45px rgba(225,29,72,.23)}
+footer{border-top:1px solid rgba(255,125,180,.12);padding:26px 0;color:#9e7a8c;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer-brand{color:#f7dce8;font-weight:800;font-size:14px}.footer-brand span{color:#ff70aa}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:15px;padding-top:70px}.hero-content{text-align:center}.hero-copy{margin-inline:auto}.hero-actions,.micro-proof{justify-content:center}.visual{min-height:470px}.cap-grid{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(2,1fr)}.process-step:nth-child(2){border-right:0}.process-step:nth-child(-n+2){border-bottom:1px solid rgba(255,125,180,.12)}.process-step:nth-child(2):after{display:none}}
+@media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 30px))}.navbar{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:20px;background:rgba(16,4,13,.97);border-bottom:1px solid var(--border);flex-direction:column;gap:17px}.navlinks.open{display:flex}.nav-cta{display:none}.menu-btn{display:block}.hero{padding:58px 0 40px;min-height:unset}.hero-content{text-align:left}h1{font-size:clamp(47px,14vw,67px);letter-spacing:-3.5px}.hero-copy{font-size:15px}.hero-actions,.micro-proof{justify-content:flex-start}.visual{min-height:400px;transform:scale(.93);margin-inline:-12px}.orbit{width:330px;height:330px}.core-card{width:min(100%,340px);padding:21px}.chip-a{left:-1%;top:13%}.chip-b{right:-1%;bottom:10%}.float-chip{padding:9px 10px}.section{padding:65px 0}.cap-grid{gap:10px}.cap-card{padding:17px;min-height:250px}.cap-card h3{font-size:14px;margin-top:16px}.cap-card p{font-size:11px}.process{grid-template-columns:1fr}.process-step{border-right:0!important;border-bottom:1px solid rgba(255,125,180,.12)}.process-step:last-child{border-bottom:0}.process-step:after{display:none}.statement{grid-template-columns:1fr;padding:25px}.statement-mark{width:66px;height:66px;border-radius:20px;font-size:29px;grid-row:1}.footer-inner{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="hud" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap navbar">
+    <a class="brand" href="#top" aria-label="Monica home">
+      <span class="brand-mark">M</span>
+      <span><span class="brand-name">moni<span>kka</span></span><span class="brand-sub" style="display:block">In ADCP by GCI</span></span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+      <a href="#capabilities">Capabilities</a><a href="#workflow">How it works</a><a href="#vision">The vision</a>
+    </nav>
+    <a class="nav-cta" href="#capabilities">Explore capabilities <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-content">
+      <div class="eyebrow"><span class="pulse"></span>Automation for Data Clening Process</div>
+      <h1>Raw data.<br><span class="gradient">Refined insight.</span></h1>
+      <p class="hero-copy"><strong>Meet Monica</strong> — an AI-powered data-cleaning function designed to turn messy, inconsistent raw data into cleaner, more reliable information that is ready to reveal valuable insights.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#capabilities">Discover Monica <span aria-hidden="true">↘</span></a>
+        <a class="secondary" href="#workflow"><span aria-hidden="true">◎</span> Explore the process</a>
+      </div>
+      <div class="micro-proof"><span class="line"></span> Part of the Automation platform <span aria-hidden="true">·</span> <span>Coming soon</span></div>
+    </div>
+    <div class="visual" aria-label="Illustration of Monica transforming raw data into clean insights">
+      <div class="orbit"><span class="orbit-dot"></span><span class="orbit-dot two"></span></div>
+      <div class="float-chip chip-a"><span class="chip-icon">✧</span><span><strong>Data quality</strong>Cleaner, clearer inputs</span></div>
+      <div class="float-chip chip-b"><span class="chip-icon">↗</span><span><strong>Insight-ready</strong>From noise to meaning</span></div>
+      <div class="core-card">
+        <div class="core-top"><span>AI Automation</span><span class="live-pill"><span class="pulse"></span> In development</span></div>
+        <div class="Monica-icon">M</div>
+        <h2>Monica</h2>
+        <p class="sub">Intelligent data refinement</p>
+        <div class="mini-flow">
+          <div class="flow-box"><strong>Raw data</strong><span>Messy · inconsistent</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box"><strong>Clean insight</strong><span>Structured · useful</span></div>
+        </div>
+        <div class="progress"><span></span></div>
+        <div class="progress-label"><span>Transformation pipeline</span><span>Coming soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">01 / Intelligence suite</div>
+        <h2 class="section-title">Built to make data more useful.</h2>
+        <p class="section-desc">Monica’s planned capabilities focus on helping people understand data issues, improve quality, and move from manual cleanup toward smarter automated workflows.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card">
+          <div class="cap-icon" aria-hidden="true">⌘</div>
+          <h3>Natural Language Queries</h3>
+          <p>Ask questions about your data in plain English and explore information through a more natural, conversational experience.</p>
+          <span class="coming">Coming soon</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon" aria-hidden="true">✧</div>
+          <h3>AI Cleaning Suggestions</h3>
+          <p>Get intelligent recommendations for potential data issues, inconsistencies, and opportunities to improve data quality.</p>
+          <span class="coming">Coming soon</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon" aria-hidden="true">⌁</div>
+          <h3>Anomaly Detection</h3>
+          <p>Identify potential outliers and unusual patterns that may deserve a closer look before the data is used for analysis.</p>
+          <span class="coming">Coming soon</span>
+        </article>
+        <article class="cap-card">
+          <div class="cap-icon" aria-hidden="true">⟳</div>
+          <h3>Workflow Automation</h3>
+          <p>Connect multi-step data preparation tasks into automated pipelines designed to reduce repetitive manual work.</p>
+          <span class="coming">Coming soon</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workflow" style="padding-top:15px">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">02 / The transformation</div>
+        <h2 class="section-title">A clearer path from raw to ready.</h2>
+        <p class="section-desc">The idea behind Monica is simple: help turn raw information into a more dependable foundation for analysis and decision-making.</p>
+      </div>
+      <div class="process">
+        <div class="process-step"><div class="step-num">STEP 01</div><h3>Ingest raw data</h3><p>Start with source data that may contain missing values, duplicates, or inconsistent formats.</p></div>
+        <div class="process-step"><div class="step-num">STEP 02</div><h3>Identify issues</h3><p>Surface possible quality problems, anomalies, and patterns that need attention.</p></div>
+        <div class="process-step"><div class="step-num">STEP 03</div><h3>Clean with guidance</h3><p>Use suggested improvements and automated steps to make data more consistent.</p></div>
+        <div class="process-step"><div class="step-num">STEP 04</div><h3>Prepare for insight</h3><p>Move toward structured, usable data that supports more meaningful analysis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vision" style="padding-top:12px">
+    <div class="wrap">
+      <div class="statement">
+        <div><div class="kicker">03 / The vision</div><h2>Less time wrestling with data.<br>More time understanding it.</h2><p>Monica represents the next step in the Automation platform: a focused AI function for data cleaning that aims to make the journey from raw information to valuable insight simpler, clearer, and more efficient.</p></div>
+        <div class="statement-mark" aria-hidden="true">✦</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner"><div class="footer-brand">moni<span>kka</span> <span style="color:#9e7a8c;font-weight:400"></span></div><div>ADCP by GCI ·  Part of Automation</div><div>© <span id="year"></span> Ganga Cognitive Intelligence</div></div>
+</footer>
+<script>
+(() => {
+  const canvas = document.getElementById('hud');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let w=0,h=0,raf=0,last=0;
+  const nodes=[],particles=[],rings=[];
+  const colors=[[255,73,123],[255,105,179],[222,29,83],[255,151,202]];
+  const rand=(a,b)=>Math.random()*(b-a)+a;
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    w=window.innerWidth;h=window.innerHeight;
+    canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    nodes.length=0;
+    const count=Math.min(70,Math.floor(w*h/21000));
+    for(let i=0;i<count;i++) nodes.push({x:rand(0,w),y:rand(0,h),vx:rand(-.17,.17),vy:rand(-.17,.17),r:rand(1,2.8),phase:rand(0,6.28),speed:rand(.008,.022),tier:i<5?0:1});
+  }
+  function rgba(c,a){return `rgba(${c[0]},${c[1]},${c[2]},${a})`}
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(25,5,18,.10)');g.addColorStop(1,'rgba(16,4,13,.08)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    // soft ruby orbs
+    [[w*.13,h*.25,w*.28],[w*.83,h*.58,w*.25],[w*.52,h*.91,w*.20]].forEach(([x,y,r],i)=>{
+      const glow=ctx.createRadialGradient(x,y,0,x,y,r);glow.addColorStop(0,i===1?'rgba(255,49,93,.09)':'rgba(255,101,179,.07)');glow.addColorStop(1,'rgba(255,49,93,0)');ctx.fillStyle=glow;ctx.fillRect(x-r,y-r,r*2,r*2);
+    });
+    // network edges
+    for(let i=0;i<nodes.length;i++){
+      const a=nodes[i];
+      for(let j=i+1;j<nodes.length;j++){
+        const b=nodes[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),max=a.tier===0||b.tier===0?250:145;
+        if(d<max){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=rgba(colors[(i+j)%colors.length],(1-d/max)*(a.tier===0||b.tier===0?.18:.075));ctx.lineWidth=a.tier===0||b.tier===0?1:.6;ctx.stroke()}
+      }
+    }
+    // slow scan line
+    const sy=(t%8500)/8500*(h+140)-70;const scan=ctx.createLinearGradient(0,sy-55,0,sy+55);scan.addColorStop(0,'rgba(255,101,179,0)');scan.addColorStop(.5,'rgba(255,101,179,.035)');scan.addColorStop(1,'rgba(255,101,179,0)');ctx.fillStyle=scan;ctx.fillRect(0,sy-55,w,110);
+    nodes.forEach((n,i)=>{
+      n.x+=n.vx;n.y+=n.vy;n.phase+=n.speed;
+      if(n.x<0||n.x>w)n.vx*=-1;if(n.y<0||n.y>h)n.vy*=-1;
+      const pulse=.5+.5*Math.sin(n.phase),c=colors[i%colors.length],r=n.r*(n.tier===0?1.6:1);
+      const glow=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*(n.tier===0?8:5));glow.addColorStop(0,rgba(c,.3+pulse*.18));glow.addColorStop(1,rgba(c,0));ctx.fillStyle=glow;ctx.beginPath();ctx.arc(n.x,n.y,r*(n.tier===0?8:5),0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);ctx.fillStyle=rgba(c,.55+pulse*.35);ctx.fill();
+      if(n.tier===0&&i<3){ctx.beginPath();ctx.arc(n.x,n.y,r*3.5*(.9+pulse*.1),0,Math.PI*2);ctx.strokeStyle=rgba(c,.18+pulse*.12);ctx.lineWidth=1;ctx.stroke()}
+    });
+    // moving light particles between hubs
+    if(t-last>95&&nodes.length>5){const a=nodes[Math.floor(Math.random()*nodes.length)],b=nodes[Math.floor(Math.random()*nodes.length)];if(a!==b&&Math.hypot(a.x-b.x,a.y-b.y)<320)particles.push({sx:a.x,sy:a.y,tx:b.x,ty:b.y,p:0,s:rand(.004,.009),c:colors[Math.floor(Math.random()*colors.length)]});last=t}
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.p+=p.s;const x=p.sx+(p.tx-p.sx)*p.p,y=p.sy+(p.ty-p.sy)*p.p;if(p.p>=1){particles.splice(i,1);continue}const a=Math.sin(p.p*Math.PI);ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle=rgba(p.c,a*.9);ctx.shadowBlur=12;ctx.shadowColor=rgba(p.c,.8);ctx.fill();ctx.shadowBlur=0}
+    raf=requestAnimationFrame(draw);
+  }
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  resize();window.addEventListener('resize',resize,{passive:true});
+  if(!reduce) raf=requestAnimationFrame(draw);
+  else {ctx.fillStyle='rgba(255,101,179,.025)';ctx.fillRect(0,0,w,h)}
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const menu=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');
+  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+  window.addEventListener('pagehide',()=>cancelAnimationFrame(raf));
+})();
+</script>
+</body>
+</html>

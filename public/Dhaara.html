@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.png" />
+<meta name="theme-color" content="#020817">
+<meta name="description" content="Dhaara is the integrated data quality and remediation module within ADCP.">
+<title>Dhaara | Ganga Cognitive Intelligence</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  --bg: #020817;
+  --panel: rgba(8, 20, 42, 0.78);
+  --border: rgba(56, 189, 248, 0.25);
+  --border-glow: rgba(99, 102, 241, 0.5);
+  --blue: #2563eb;
+  --cyan: #38bdf8;
+  --indigo: #6366f1;
+  --text: #f0f9ff;
+  --max: 1240px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #020817;
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Background Canvas HUD Overlay */
+#vortexHud {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Lightning Flash Effect */
+#flashOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 70% 40%, rgba(56, 189, 248, 0.25), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.08s ease-out;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* Glassmorphic Navbar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(2, 8, 23, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.navbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, #38bdf8, #2563eb 60%, #4f46e5);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  color: white;
+  font-size: 22px;
+  animation: spin-slow 18s linear infinite;
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+.brand-name span { color: var(--cyan); }
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #38bdf8;
+  font-weight: 700;
+  margin-top: -3px;
+  display: block;
+}
+
+.navlinks a {
+  transition: all 0.2s;
+  color: #94a3b8;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.navlinks a:hover {
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: linear-gradient(135deg, #0284c7, #2563eb 60%, #4f46e5);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.45);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.primary-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 45px rgba(56, 189, 248, 0.7);
+  border-color: rgba(224, 242, 254, 0.9);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 99px;
+  color: #e0f2fe;
+  background: rgba(10, 25, 50, 0.65);
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s;
+}
+.secondary-btn:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(15, 35, 70, 0.85);
+  color: #ffffff;
+}
+
+/* Dynamic Hero Section */
+.hero {
+  min-height: 82vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 50px 0;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(12, 34, 64, 0.7);
+  border-radius: 999px;
+  padding: 8px 18px;
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3);
+  animation: pulse-glow 1.5s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+h1 {
+  display: block;
+  width: 100%;
+  font-size: clamp(38px, 4.2vw, 64px);
+  letter-spacing: -2px;
+  line-height: 1.12;
+  margin: 22px 0 18px;
+  font-weight: 900;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.gradient-text {
+  display: inline;
+  background: linear-gradient(110deg, #ffffff 10%, #38bdf8 50%, #818cf8 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 50px rgba(56, 189, 248, 0.3);
+}
+
+.hero-copy {
+  font-size: 16px;
+  color: #94a3b8;
+  max-width: 560px;
+  line-height: 1.8;
+}
+.hero-copy strong { color: #f0f9ff; font-weight: 700; }
+.hero-left { min-width: 0; position: relative; z-index: 2; }
+.hero-left > h1 { max-width: 760px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.hero-left .grid { min-width: 0; }
+.hero-left .grid > div { min-width: 0; }
+.hero-left .grid .text-xl { font-size: clamp(14px, 1.5vw, 20px); overflow-wrap: anywhere; }
+
+/* Hurricane Visual Area on Right */
+.hurricane-stage {
+  position: relative;
+  height: 520px;
+  display: grid;
+  place-items: center;
+}
+
+.vortex-eye-core {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, .95) 0%, rgba(56, 189, 248, .72) 24%, rgba(37, 99, 235, .58) 52%, rgba(79, 70, 229, .12) 72%, transparent 76%);
+  filter: blur(12px);
+  animation: pulse-core 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.vortex-symbol {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  color: #effaff;
+  font-size: 76px;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 30px rgba(56,189,248,.95), 0 0 56px rgba(37,99,235,.85);
+  filter: drop-shadow(0 0 12px rgba(56,189,248,.6));
+  animation: symbol-drift 12s linear infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes symbol-drift {
+  from { transform: rotate(0deg) scale(.98); }
+  to { transform: rotate(360deg) scale(.98); }
+}
+
+@keyframes pulse-core {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.35); opacity: 1; }
+}
+
+/* Floating Clean Sapphire Data Gems around Hurricane */
+.gem-card {
+  position: absolute;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(8, 22, 48, 0.82);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.25);
+  font-size: 12px;
+  color: #e0f2fe;
+  z-index: 10;
+  transition: all 0.3s;
+  animation: float-gem 6s ease-in-out infinite alternate;
+}
+.gem-card:hover {
+  transform: scale(1.08) translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 20px 45px rgba(56, 189, 248, 0.4);
+}
+
+.gem-1 { top: 8%; left: 0%; animation-delay: 0s; }
+.gem-2 { bottom: 12%; right: -2%; animation-delay: -2s; }
+.gem-3 { top: 22%; right: 2%; animation-delay: -4s; }
+
+@keyframes float-gem {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+/* Section Header styling */
+.sec-title {
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: #ffffff;
+}
+
+/* Hurricane Node Orbit Visualizer */
+.orbit-node {
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: linear-gradient(145deg, rgba(12, 28, 58, 0.85), rgba(4, 14, 30, 0.9));
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(12px);
+}
+.orbit-node:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 35px rgba(56, 189, 248, 0.2);
+}
+.orbit-node:before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.orbit-node:hover:before { opacity: 1; }
+
+.node-number {
+  font-family: monospace;
+  font-size: 11px;
+  color: #38bdf8;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Prompt Rule Simulator UI */
+.prompt-box {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(145deg, rgba(8, 22, 48, 0.9), rgba(2, 10, 24, 0.95));
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(56, 189, 248, 0.15);
+}
+
+.chip {
+  background: rgba(15, 35, 70, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #bae6fd;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+/* Data Table Clean Snapshot */
+.snapshot-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+}
+.snapshot-table th {
+  background: rgba(15, 35, 70, 0.9);
+  color: #38bdf8;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 800;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+.snapshot-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+  color: #cbd5e1;
+}
+.snapshot-table tr:hover td {
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.badge-remediated {
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde047;
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.badge-pure {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); text-align: left; gap: 18px; }
+  .hero-copy { margin-inline: 0; }
+  .hero-actions { justify-content: flex-start; }
+  .gem-1 { top: 2%; left: 2%; }
+  .gem-2 { bottom: 2%; right: 2%; }
+}
+
+/* Responsive polish and performance-conscious defaults */
+:root { color-scheme: dark; }
+body { isolation: isolate; }
+#vortexHud { z-index: 0; opacity: .62; }
+#flashOverlay { z-index: 0; }
+header, main, footer { position: relative; z-index: 1; }
+a { text-decoration: none; }
+button, input { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid #7dd3fc; outline-offset: 3px;
+}
+::selection { background: rgba(56,189,248,.3); color: #fff; }
+section { scroll-margin-top: 88px; }
+.orbit-node, .prompt-box, .gem-card { -webkit-backdrop-filter: blur(10px); }
+.orbit-node { content-visibility: auto; contain-intrinsic-size: 240px; }
+.snapshot-table { min-width: 760px; }
+.snapshot-table th, .snapshot-table td { white-space: nowrap; }
+#parsedOutput > div:not(:first-child) { display:flex; align-items:flex-start; gap:12px; line-height:1.7; }
+#promptInput { min-width:0; }
+@media (max-width: 960px) {
+  .hero { min-height: auto; padding: 64px 0 48px; }
+  .hurricane-stage { height: 390px; max-width: 640px; width: 100%; margin-inline:auto; }
+  .gem-1 { left: 1%; }
+  .gem-2 { right: 1%; }
+  .gem-3 { right: 1%; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero-copy { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .hurricane-stage { height: 340px; }
+}
+@media (max-width: 640px) {
+  .wrap { width: min(var(--max), calc(100% - 28px)); }
+  .navbar { height: 68px; gap: 10px; }
+  .brand { gap: 9px; }
+  .brand-mark { width: 38px; height: 38px; font-size: 19px; }
+  .brand-name { font-size: 20px; }
+  .brand-sub { font-size: 8px; letter-spacing: 1.2px; }
+  header .primary-btn { padding: 10px 13px; font-size: 11px; gap: 6px; }
+  header .primary-btn .pulse { display:none; }
+  h1 { font-size: clamp(38px, 11vw, 56px); letter-spacing: -1.8px; }
+  .hero { gap: 12px; padding-top: 42px; }
+  .hero-copy { font-size: 15px; }
+  .hurricane-stage { height: 310px; }
+  .vortex-symbol { width: 92px; height: 92px; font-size: 62px; }
+  .vortex-eye-core { width: 130px; height: 130px; }
+  .gem-card { padding: 9px 11px; max-width: 190px; font-size: 11px; }
+  .gem-1 { top: 2%; }
+  .gem-2 { bottom: 2%; }
+  .gem-3 { top: 18%; }
+  .prompt-box { padding: 20px; border-radius: 18px; }
+  #promptInput { padding: 13px 12px; font-size: 12px; }
+  #promptInput + button { position: static; margin-top: 10px; width:100%; }
+  .relative.flex.items-center.mb-6 { display:flex; flex-direction:column; align-items:stretch; }
+  section.py-20, section.py-16 { padding-top: 54px; padding-bottom: 54px; }
+  .orbit-node { padding: 20px; }
+  footer .wrap { text-align:center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+
+/* Final layout overrides: keep the Dhaara module readable even when embedded in ADCP */
+.hero.wrap {
+  width: min(1240px, calc(100% - 48px));
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(48px, 7vh, 88px) 0;
+}
+.hero-left { min-width: 0; width: 100%; }
+.hero-left .eyebrow { max-width: 100%; white-space: normal; letter-spacing: 1.4px; line-height: 1.5; }
+.hero-left h1 {
+  display: block !important;
+  position: relative;
+  margin: 24px 0 20px !important;
+  padding: 0 !important;
+  width: 100%; max-width: 760px;
+  font-size: clamp(36px, 4.2vw, 62px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -1.8px !important;
+  font-weight: 900 !important;
+  white-space: normal !important;
+  overflow: visible;
+}
+.hero-left h1 br { display: block; content: ""; margin-bottom: .08em; }
+.hero-left h1 .gradient-text { display: inline; line-height: inherit; }
+.hero-copy { display: block; max-width: 620px; margin: 0; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.8; }
+.hero-actions { margin-top: 28px; }
+.hero-left > .grid { margin-top: 36px; }
+.hurricane-stage { width: 100%; min-width: 0; height: clamp(360px, 42vw, 520px); overflow: visible; }
+@media (max-width: 960px) {
+  .hero.wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 44px 0; }
+  .hero-left { max-width: 760px; margin-inline: auto; }
+  .hero-left h1 { font-size: clamp(38px, 6vw, 58px) !important; }
+  .hurricane-stage { height: 360px; max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 640px) {
+  .hero.wrap { width: calc(100% - 32px); padding: 34px 0; }
+  .hero-left h1 { font-size: clamp(34px, 10vw, 46px) !important; letter-spacing: -1.2px !important; }
+  .hero-left .eyebrow { font-size: 10px; padding: 7px 12px; }
+  .hero-left > .grid { grid-template-columns: 1fr; gap: 16px; }
+  .hero-actions { align-items: stretch; }
+  .hero-actions a { justify-content: center; }
+  .hurricane-stage { height: 300px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Canvas for Vortex Particle Hurricane Physics -->
+<canvas id="vortexHud"></canvas>
+<div id="flashOverlay"></div>
+
+<!-- Navigation Header -->
+<header>
+  <div class="wrap navbar">
+    <a class="brand" href="#top">
+      <span class="brand-mark">🌀</span>
+      <div>
+        <span class="brand-name">Dhaa<span>ra</span></span>
+        <span class="brand-sub">In ADCP by GCI</span>
+      </div>
+    </a>
+
+    <nav class="navlinks hidden md:flex items-center gap-8">
+      <a href="#cyclone-core">Quality</a>
+      <a href="#prompt-rules">Rules</a>
+      <a href="#guarantee">Protection</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a class="primary-btn" href="#cyclone-core">
+        <span class="pulse"></span>
+        <span>Explore capabilities</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero Section with Hurricane Visual Concept -->
+  <section class="wrap hero">
+    <div class="hero-left">
+      <div class="eyebrow">
+        <span class="pulse"></span> Automation for Data Clening Process
+      </div>
+
+      <h1>Data quality, built into ADCP.<br><span class="gradient-text">Clean, validate, and prepare.</span></h1>
+
+      <p class="hero-copy">
+        <strong>Dhaara</strong> is ADCP’s integrated data quality and remediation module. Use it to inspect incoming datasets, identify issues such as missing values, duplicates, inconsistent types, and dates, then review cleaning actions before applying them.
+      </p>
+
+      <div class="hero-actions flex flex-wrap items-center gap-4 mt-8">
+        <a class="primary-btn" href="#prompt-rules">
+          <span>Configure Cleaning Rules</span>
+          <span aria-hidden="true">⚡</span>
+        </a>
+        <a class="secondary-btn" href="#cyclone-core">
+          <span>View Data Quality Workflow</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Live Engine Stats HUD -->
+      <div class="grid grid-cols-3 gap-3 mt-10 p-4 rounded-2xl border border-sky-500/20 bg-slate-950/60 backdrop-blur-md">
+        <div>
+          <div class="text-[10px] text-slate-400 font-mono uppercase">Module</div>
+          <div class="text-xl font-extrabold text-sky-400 mt-0.5">Dhaara</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-400 font-mono uppercase">Workflow</div>
+          <div class="text-xl font-extrabold text-indigo-400 mt-0.5">Edge</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-400 font-mono uppercase">Integration</div>
+          <div class="text-xl font-extrabold text-emerald-400 mt-0.5">ADCP by GCI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hurricane Stage Visual Representation -->
+    <div class="hurricane-stage" id="hurricaneStage">
+      <div class="vortex-eye-core" aria-hidden="true"></div>
+      <div class="vortex-symbol" aria-hidden="true">🌀</div>
+
+      <!-- Emerging Clean Sapphire Data Gems -->
+      <div class="gem-card gem-1">
+        <div class="flex items-center gap-2 font-bold text-sky-300">
+          <span>💎</span> <span>Dates Normalized</span>
+        </div>
+        <div class="text-[10px] text-slate-400 font-mono mt-1">ISO 8601: YYYY-MM-DD</div>
+      </div>
+
+      <div class="gem-card gem-2">
+        <div class="flex items-center gap-2 font-bold text-sky-300">
+          <span>✨</span> <span>Nulls Imputed</span>
+        </div>
+        <div class="text-[10px] text-slate-400 font-mono mt-1">Numeric Median & Text Fallback</div>
+      </div>
+
+      <div class="gem-card gem-3">
+        <div class="flex items-center gap-2 font-bold text-indigo-300">
+          <span>🛡️</span> <span>Deduplicated</span>
+        </div>
+        <div class="text-[10px] text-slate-400 font-mono mt-1">Row-Hash Hash Match</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Core Quality Services Cyclone Breakdown -->
+  <section class="py-20 border-t border-sky-500/15" id="cyclone-core">
+    <div class="wrap">
+      <div class="max-w-2xl mb-14">
+        <div class="text-xs font-extrabold text-sky-400 uppercase tracking-widest">01 / Autonomous Cleaning Orbit</div>
+        <h2 class="sec-title mt-1">6 Core Remediation Passes</h2>
+        <p class="text-slate-400 text-sm mt-2">
+          As raw data travels through Dhaara, six continuous quality passes neutralize data corruption simultaneously.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 1. Handle Missing Values -->
+        <article class="orbit-node">
+          <div class="flex items-center justify-between mb-4">
+            <span class="node-number">PASS_01</span>
+            <span class="text-2xl">🧩</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">Handle Missing Values</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Fills numeric nulls/NaNs with column median values and replaces missing text fields with contextual defaults (e.g. <em>"Not Specified"</em>).
+          </p>
+          <div class="text-[11px] text-sky-300 font-mono bg-sky-950/50 p-2.5 rounded-lg border border-sky-500/20">
+            Strategy: Median Impute + Text Fallback
+          </div>
+        </article>
+
+        <!-- 2. Remove Duplicate Records -->
+        <article class="orbit-node">
+          <div class="flex items-center justify-between mb-4">
+            <span class="node-number">PASS_02</span>
+            <span class="text-2xl">👯</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">Remove Duplicate Records</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Scans exact and fuzzy row hashes to identify duplicate entries, keeping the authoritative primary occurrence while pruning clutter.
+          </p>
+          <div class="text-[11px] text-sky-300 font-mono bg-sky-950/50 p-2.5 rounded-lg border border-sky-500/20">
+            Strategy: Single-pass Hash Deduplication
+          </div>
+        </article>
+
+        <!-- 3. Fix Incorrect Data Types -->
+        <article class="orbit-node">
+          <div class="flex items-center justify-between mb-4">
+            <span class="node-number">PASS_03</span>
+            <span class="text-2xl">🔢</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">Fix Incorrect Data Types</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Parses currency symbols ($/₹), strips commas, standardizes booleans (Yes/No → 1/0), and coerces text strings to clean integers/floats.
+          </p>
+          <div class="text-[11px] text-sky-300 font-mono bg-sky-950/50 p-2.5 rounded-lg border border-sky-500/20">
+            Strategy: Coercion & Symbol Parsing
+          </div>
+        </article>
+
+        <!-- 4. Standardize Text Values -->
+        <article class="orbit-node">
+          <div class="flex items-center justify-between mb-4">
+            <span class="node-number">PASS_04</span>
+            <span class="text-2xl">✨</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">Standardize Text Values</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Trims whitespace, collapses internal double-spaces, and strips hidden non-printable unicode control characters across all text fields.
+          </p>
+          <div class="text-[11px] text-sky-300 font-mono bg-sky-950/50 p-2.5 rounded-lg border border-sky-500/20">
+            Strategy: Whitespace Trim & Character Strip
+          </div>
+        </article>
+
+        <!-- 5. Correct Date Formats -->
+        <article class="orbit-node">
+          <div class="flex items-center justify-between mb-4">
+            <span class="node-number">PASS_05</span>
+            <span class="text-2xl">📅</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">Correct Date Formats</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Parses chaotic date formats (DD/MM/YYYY, MM-DD-YY, YYYY.MM.DD) into unified ISO 8601 standard (<code class="text-sky-300">YYYY-MM-DD</code>).
+          </p>
+          <div class="text-[11px] text-sky-300 font-mono bg-sky-950/50 p-2.5 rounded-lg border border-sky-500/20">
+            Strategy: ISO 8601 Standard Normalization
+          </div>
+        </article>
+
+        <!-- 6. Detect Outliers -->
+        <article class="orbit-node">
+          <div class="flex items-center justify-between mb-4">
+            <span class="node-number">PASS_06</span>
+            <span class="text-2xl">📈</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">Detect Outliers (IQR Capping)</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Calculates Interquartile Range (1.5×IQR boundary) across numerical columns to cap statistical anomalies without dropping valid rows.
+          </p>
+          <div class="text-[11px] text-sky-300 font-mono bg-sky-950/50 p-2.5 rounded-lg border border-sky-500/20">
+            Strategy: 1.5× Interquartile Range Cap
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Prompt-Driven Natural Language Rules Engine -->
+  <section class="py-16 border-t border-sky-500/15" id="prompt-rules">
+    <div class="wrap">
+      <div class="prompt-box">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+          <div>
+            <div class="text-xs font-extrabold text-sky-400 uppercase tracking-widest">02 / Plain English Intelligence</div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">Tell Her What You Want To Clean</h2>
+            <p class="text-xs text-slate-400 mt-1">Dhaara translates your plain language commands directly into executable data transformations.</p>
+          </div>
+          <div class="bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs px-3.5 py-2 rounded-xl flex items-center gap-2 self-start lg:self-auto">
+            <span class="pulse"></span>
+            <span>NLP Command Interpreter Online</span>
+          </div>
+        </div>
+
+        <!-- Prompt Presets -->
+        <div class="flex flex-wrap gap-2.5 mb-6">
+          <button class="chip" onclick="applyPrompt('Convert all district and state text to UPPERCASE')">
+            + Convert text to UPPERCASE
+          </button>
+          <button class="chip" onclick="applyPrompt('Standardize phone numbers and remove all non-digits')">
+            + Standardize phone numbers & strip non-digits
+          </button>
+          <button class="chip" onclick="applyPrompt('Fill missing text fields with \'Not Specified\'')">
+            + Fill empty text with 'Not Specified'
+          </button>
+          <button class="chip" onclick="applyPrompt('Cap negative budget values to 0')">
+            + Clamp negative budgets to zero
+          </button>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="relative flex items-center mb-6">
+          <input 
+            type="text" 
+            id="promptInput"
+            value="Convert all district text to UPPERCASE, standardize phone numbers and remove non-digits."
+            class="w-full bg-slate-900/90 border border-sky-500/40 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-sky-400 pr-32 font-mono"
+            placeholder="Type your instruction in plain English..."
+          />
+          <button 
+            onclick="simulateParsing()"
+            class="absolute right-2 primary-btn !py-2 !px-5 !text-xs"
+          >
+            Run Rules ✦
+          </button>
+        </div>
+
+        <!-- Parsed Pipeline Simulation -->
+        <div id="parsedOutput" class="bg-slate-950/80 rounded-xl border border-sky-500/20 p-5 text-xs space-y-3 font-mono">
+          <div class="text-slate-400 text-[10px] font-bold tracking-wider uppercase mb-2">Generated Pipeline Execution Plan:</div>
+          <div class="flex items-center gap-3 text-slate-200">
+            <span class="text-sky-400 font-bold">✓</span>
+            <span class="bg-sky-900/40 text-sky-200 px-2 py-0.5 rounded border border-sky-500/30">STEP_01</span>
+            <span>String Upper Pass → Apply <code class="text-sky-300">UPPERCASE()</code> on target columns</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-200">
+            <span class="text-sky-400 font-bold">✓</span>
+            <span class="bg-sky-900/40 text-sky-200 px-2 py-0.5 rounded border border-sky-500/30">STEP_02</span>
+            <span>Phone Sanitizer → Strip RegEx <code class="text-sky-300">[^\d]</code> & prepend <code class="text-sky-300">+91</code></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Live Snapshot Demo -->
+  <section class="py-16 border-t border-sky-500/15" id="remediation">
+    <div class="wrap">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <div class="text-xs font-extrabold text-sky-400 uppercase tracking-widest">03 / Refined Intelligence Snapshot</div>
+          <h2 class="sec-title mt-1">Live Cleaned Session Output</h2>
+          <p class="text-xs text-slate-400 mt-1">Real-time transformation preview of raw incoming chaotic records.</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-mono">
+          <span class="bg-slate-900 border border-sky-500/30 px-3 py-2 rounded-lg text-slate-300">
+            Status: <strong class="text-sky-400">Pure Sapphire Output</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-sky-500/25 bg-slate-950/90 shadow-2xl">
+        <table class="snapshot-table">
+          <thead>
+            <tr>
+              <th>Row ID</th>
+              <th>District Name</th>
+              <th>Registered Date</th>
+              <th>Mobile Number</th>
+              <th>Outlier Works</th>
+              <th>Remediation Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono text-sky-300">#ROW-801</td>
+              <td>MUMBAI SUBURBAN</td>
+              <td>2024-03-12</td>
+              <td>+91 9820011223</td>
+              <td>14</td>
+              <td><span class="badge-pure">Verified Clean</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono text-sky-300">#ROW-802</td>
+              <td class="text-yellow-300 font-semibold">NOT SPECIFIED <span class="text-[9px] text-yellow-400">(was NULL)</span></td>
+              <td>2024-01-15</td>
+              <td>+91 9819002211</td>
+              <td>0</td>
+              <td><span class="badge-remediated">Imputed Null</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono text-sky-300">#ROW-803</td>
+              <td>PUNE</td>
+              <td class="text-yellow-300 font-semibold">2023-11-04 <span class="text-[9px] text-yellow-400">(was 04/11/23)</span></td>
+              <td>+91 9765432100</td>
+              <td>28</td>
+              <td><span class="badge-remediated">ISO Date Formatted</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono text-sky-300">#ROW-804</td>
+              <td>NAGPUR</td>
+              <td>2024-02-28</td>
+              <td class="text-yellow-300 font-semibold">+91 9822099881 <span class="text-[9px] text-yellow-400">(stripped ext)</span></td>
+              <td>5</td>
+              <td><span class="badge-remediated">Digits Stripped</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono text-sky-300">#ROW-805</td>
+              <td>NASHIK</td>
+              <td>2024-03-01</td>
+              <td>+91 9422011445</td>
+              <td class="text-yellow-300 font-semibold">45 <span class="text-[9px] text-yellow-400">(IQR Capped from 450)</span></td>
+              <td><span class="badge-remediated">Outlier Capped</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Non-Destructive Guarantee -->
+  <section class="py-16 border-t border-sky-500/15" id="guarantee">
+    <div class="wrap">
+      <div class="border border-sky-500/30 bg-gradient-to-r from-sky-950/70 via-slate-900/90 to-indigo-950/70 p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 backdrop-blur-xl">
+        <div class="flex items-center gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-3xl shrink-0">
+            🛡️
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-white">Immutable Supabase Edge Protection</h3>
+            <p class="text-xs text-slate-300 mt-1 max-w-xl leading-relaxed">
+              Dhaara is designed to preserve the original dataset and make cleaning actions reviewable. The available restore and audit options depend on the protections enabled in your ADCP environment.
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0 flex flex-col gap-2">
+          <span class="bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-mono font-bold px-4 py-2 rounded-xl text-center">
+            0-Loss Non-Destructive Guarantee
+          </span>
+          <span class="text-[10px] text-slate-400 text-center font-mono">Full Undo & Redo History</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-sky-500/15 py-8 text-xs text-slate-400 bg-slate-950">
+  <div class="wrap flex flex-col md:flex-row items-center justify-between gap-4">
+    <div>
+      <strong class="text-white text-sm font-bold">Dhaa<span>ra</span></strong>
+      <span class="text-slate-500 ml-2">ADCP by GCI · Part of Automation</span>
+    </div>
+    <div>
+      © <span id="year"></span> Ganga Cognitive Intelligence
+    </div>
+  </div>
+</footer>
+
+<!-- Lightweight, visibility-aware background animation -->
+<script>
+(() => {
+  const canvas = document.getElementById('vortexHud');
+  const flashOverlay = document.getElementById('flashOverlay');
+  const ctx = canvas?.getContext('2d', { alpha: true });
+  if (!canvas || !ctx) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const state = { width: 0, height: 0, dpr: 1, raf: 0, lastFrame: 0, lastFlash: 0, visible: !document.hidden };
+  const particles = [];
+  const debris = ['NULL', '04/11/23', '$1,200', 'err_type', 'dup_row', 'NaN'];
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const maxParticles = () => Math.min(window.innerWidth < 640 ? 42 : 90,
+    Math.max(24, Math.floor((state.width * state.height) / 15000)));
+
+  function makeParticle() {
+    const maxRadius = Math.min(state.width, state.height) * .48;
+    const radius = rand(45, Math.max(60, maxRadius));
+    return {
+      angle: rand(0, Math.PI * 2), radius,
+      speed: rand(.0015, .0045) * (1 - radius / Math.max(1, maxRadius * 1.3)),
+      size: rand(.7, 1.8), text: Math.random() < .07 ? debris[Math.floor(Math.random() * debris.length)] : '',
+      color: Math.random() < .65 ? '56,189,248' : '99,102,241'
+    };
+  }
+
+  function resize() {
+    state.width = window.innerWidth;
+    state.height = window.innerHeight;
+    state.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(state.width * state.dpr);
+    canvas.height = Math.round(state.height * state.dpr);
+    canvas.style.width = state.width + 'px';
+    canvas.style.height = state.height + 'px';
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    const target = reduceMotion.matches ? 0 : maxParticles();
+    particles.length = 0;
+    for (let i = 0; i < target; i++) particles.push(makeParticle());
+    if (!target) ctx.clearRect(0, 0, state.width, state.height);
+  }
+
+  function draw(time) {
+    state.raf = 0;
+    if (!state.visible || reduceMotion.matches) return;
+    // Cap the canvas at ~30fps to reduce GPU/CPU usage.
+    if (time - state.lastFrame < 32) {
+      state.raf = requestAnimationFrame(draw);
+      return;
+    }
+    state.lastFrame = time;
+    ctx.clearRect(0, 0, state.width, state.height);
+    const cx = state.width > 960 ? state.width * .72 : state.width * .5;
+    const cy = state.height * .45;
+    const maxR = Math.min(state.width, state.height) * .43;
+
+    ctx.save();
+    ctx.setLineDash([5, 11]);
+    ctx.lineWidth = 1;
+    for (let r = 100; r < maxR; r += 100) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(56,189,248,${Math.max(.015, .055 - r * .00008)})`;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    for (const p of particles) {
+      p.angle += p.speed * 8;
+      p.radius -= .07;
+      if (p.radius < 24) p.radius = rand(maxR * .45, Math.max(maxR * .7, maxR + 80));
+      const x = cx + Math.cos(p.angle) * p.radius;
+      const y = cy + Math.sin(p.angle) * p.radius * .64;
+      if (p.text) {
+        ctx.font = '9px ui-monospace, monospace';
+        ctx.fillStyle = 'rgba(253,224,71,.45)';
+        ctx.fillText(p.text, x, y);
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color},.72)`;
+        ctx.fill();
+      }
+    }
+
+    if (time - state.lastFlash > 9000 && flashOverlay) {
+      flashOverlay.style.opacity = '.35';
+      window.setTimeout(() => { if (flashOverlay) flashOverlay.style.opacity = '0'; }, 90);
+      state.lastFlash = time;
+    }
+    state.raf = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    if (!state.visible || reduceMotion.matches || state.raf) return;
+    state.lastFrame = 0;
+    state.raf = requestAnimationFrame(draw);
+  }
+  function stop() {
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = 0;
+  }
+  document.addEventListener('visibilitychange', () => {
+    state.visible = !document.hidden;
+    if (state.visible) start(); else stop();
+  });
+  reduceMotion.addEventListener?.('change', () => {
+    resize();
+    if (reduceMotion.matches) stop(); else start();
+  });
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+  start();
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+
+// Prompt Rule Simulator Functions
+function applyPrompt(text) {
+  document.getElementById('promptInput').value = text;
+  simulateParsing();
+}
+
+function simulateParsing() {
+  const rawInput = document.getElementById('promptInput').value.trim();
+  const input = rawInput.toLowerCase();
+  const safeInput = rawInput.replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+  const output = document.getElementById('parsedOutput');
+  
+  let html = `<div class="text-slate-400 text-[10px] font-bold tracking-wider uppercase mb-2">Generated Pipeline Execution Plan:</div>`;
+  let count = 1;
+
+  if (!input) {
+    output.innerHTML = html + '<p class="text-amber-300">Enter a rule or choose one of the presets above.</p>';
+    return;
+  }
+
+  if (input.includes('uppercase') || input.includes('capitalize') || input.includes('district')) {
+    html += `
+      <div class="flex items-center gap-3 text-slate-200">
+        <span class="text-sky-400 font-bold">✓</span>
+        <span class="bg-sky-900/40 text-sky-200 px-2 py-0.5 rounded border border-sky-500/30">STEP_0${count++}</span>
+        <span>String Upper Pass → Apply <code class="text-sky-300">UPPERCASE()</code> on target columns</span>
+      </div>`;
+  }
+
+  if (input.includes('mobile') || input.includes('phone') || input.includes('digits')) {
+    html += `
+      <div class="flex items-center gap-3 text-slate-200">
+        <span class="text-sky-400 font-bold">✓</span>
+        <span class="bg-sky-900/40 text-sky-200 px-2 py-0.5 rounded border border-sky-500/30">STEP_0${count++}</span>
+        <span>Phone Sanitizer → Strip RegEx <code class="text-sky-300">[^\d]</code> & prepend <code class="text-sky-300">+91</code></span>
+      </div>`;
+  }
+
+  if (input.includes('fill') || input.includes('empty') || input.includes('specified')) {
+    html += `
+      <div class="flex items-center gap-3 text-slate-200">
+        <span class="text-sky-400 font-bold">✓</span>
+        <span class="bg-sky-900/40 text-sky-200 px-2 py-0.5 rounded border border-sky-500/30">STEP_0${count++}</span>
+        <span>Null Imputer → Replace text nulls with <code class="text-sky-300">'Not Specified'</code></span>
+      </div>`;
+  }
+
+  if (input.includes('negative') || input.includes('clamp') || input.includes('budget') || input.includes('zero')) {
+    html += `
+      <div class="flex items-center gap-3 text-slate-200">
+        <span class="text-sky-400 font-bold">✓</span>
+        <span class="bg-sky-900/40 text-sky-200 px-2 py-0.5 rounded border border-sky-500/30">STEP_0${count++}</span>
+        <span>Boundary Guard → Replace negative values with <code class="text-sky-300">0</code></span>
+      </div>`;
+  }
+
+  if (count === 1) {
+    html += `
+      <div class="flex items-center gap-3 text-slate-200">
+        <span class="text-sky-400 font-bold">✓</span>
+        <span class="bg-sky-900/40 text-sky-200 px-2 py-0.5 rounded border border-sky-500/30">STEP_01</span>
+        <span>Natural Language Custom Rule → Applied: <code class="text-sky-300">"${safeInput}"</code></span>
+      </div>`;
+  }
+
+  output.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
